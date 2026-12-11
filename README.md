@@ -24,7 +24,9 @@ Mechcoin is a security-first, GitHub-native cryptocurrency specification and ref
 
 1. Download the full repo to a folder on your system.
 
-2. ```bash
+2. Bash
+   
+```bash
 cd /folder/ (The folder you have the files in)
 cargo test --release
 ```
