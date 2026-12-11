@@ -20,6 +20,15 @@ Mechcoin is a security-first, GitHub-native cryptocurrency specification and ref
 | Live money / production network | Not suitable | Research reference only |
 
 ---
+## Setup
+
+1. Download the full repo to a folder on your system.
+
+2. ```bash
+cd /folder/ (The folder you have the files in)
+cargo test --release
+```
+
 
 ## 🛡️ Core Architecture
 
