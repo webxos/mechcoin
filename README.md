@@ -70,6 +70,68 @@ mechcoin/
 * Read the full technical specification in **[WHITEPAPER.md](WHITEPAPER.md)**.
 * Review security disclosures and fuzzing targets in `/tests/fuzz`.
 
+## GUIDE
+
+
+Bash Script: Launch Local Mechcoin Devnet & Miner
+
+Save and run this script inside your ~/folder/ directory that you downloaded the app into. It inspects the compiled node binary, verifies genesis.json, sets up a local data directory, and boots your node (or runs a local mining/test loop if mechcoind is currently a minimal stub).
+
+```#!/usr/bin/env bash
+set -euo pipefail
+
+REPO_DIR="$HOME/folder"
+DATA_DIR="$HOME/.mechcoin-devnet"
+BIN="$REPO_DIR/target/release/mechcoind"
+
+echo "=== 1. Checking Mechcoin Environment ==="
+if [ ! -f "$BIN" ]; then
+    echo "Binary not found. Building release binary..."
+    cd "$REPO_DIR" && cargo build --release
+fi
+
+mkdir -p "$DATA_DIR"
+cp -n "$REPO_DIR/genesis.json" "$DATA_DIR/genesis.json" 2>/dev/null || true
+
+echo "=== 2. Inspecting Genesis Parameters ==="
+cat "$DATA_DIR/genesis.json"
+echo ""
+
+echo "=== 3. Checking Node CLI Capabilities ==="
+"$BIN" --help 2>/dev/null || echo "No --help flags defined yet; inspecting default execution..."
+
+echo "=== 4. Booting Local Mechcoin Node ==="
+cd "$REPO_DIR"
+"$BIN"
+```
+
+
+Bash Script: Upgrade mechcoind to an Interactive Local Node
+
+Run this inside ~/folder/. It first prints the exact function signatures inside src/ so we know the library API, or you can paste them here if you want a custom patch—or run the inspection block first:
+
+```
+#!/usr/bin/env bash
+set -euo pipefail
+
+cd "$HOME/folder
+
+echo "=== Inspecting Library Public APIs ==="
+for f in src/lib.rs src/crypto/mod.rs src/consensus/mod.rs src/ml_shield/mod.rs src/main.rs; do
+    if [ -f "$f" ]; then
+        echo "--- $f ---"
+        cat "$f"
+    fi
+done
+```
+
+To wire wallet, mine, and mempool-check directly into src/main.rs without hitting type errors, run this one-liner in ~/folder/ to print the struct and function definitions from your three library modules:
+
+```
+cd ~/folder/ && head -n 120 src/lib.rs src/crypto/mod.rs src/consensus/mod.rs src/ml_shield/mod.rs
+```
+
+
 ## 📜 License
 
 Released under the **MIT License**.  
