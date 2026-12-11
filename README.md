@@ -1,4 +1,4 @@
-# ⚙️ Mechcoin (MECH)
+# ⚙️ Mechcoin (UNDER DEVELOPMENT)
 
 **A Post-Quantum, Hybrid-Cryptographic, ML-Hardened Decentralized Currency Reference Implementation.**
 
@@ -10,6 +10,14 @@
 Mechcoin is a security-first, GitHub-native cryptocurrency specification and reference client. Designed to surpass Bitcoin's classical security guarantees while remaining resilient against quantum adversaries, Mechcoin combines **4096-bit RSA-PSS** with **NIST-standardized Post-Quantum signatures (ML-DSA)**, **BLAKE3 hashing**, and a **deterministic `INT8` Machine Learning perimeter**.
 
 **Copyright © 2026 webxos** — Released under the MIT License.
+
+| Use case | Fit today | Notes |
+| --- | --- | --- |
+| Learn hybrid PQC + PoUW design | Excellent | Whitepaper + readable Rust |
+| Teach / document protocol ideas | Excellent | Self-contained repo |
+| Prototype dual-sig / INT8 logic | Good | Stubs need real crypto crates |
+| Browser / WASM light verifier | Early | Structure present, logic thin |
+| Live money / production network | Not suitable | Research reference only |
 
 ---
 
@@ -45,40 +53,6 @@ mechcoin/
 └── tests/
     └── fuzz/                 # Property-based and fuzzing suites for parsers
 ```
-
----
-
-## 🚀 Quickstart (Local Reference Node)
-
-### Prerequisites
-* Rust `1.82+` (`rustup target add wasm32-unknown-unknown`)
-* `wasm-pack` (optional, for browser node compilation)
-
-### Build & Run Tests
-```bash
-git clone https://github.com/webxos/mechcoin.git
-cd mechcoin
-cargo test --release
-```
-
-### Compile Browser-Native WASM Client
-```bash
-wasm-pack build --target web src/wasm
-```
-
----
-
-## 🔒 Reproducible Builds
-
-To verify that compiled binaries match the exact source code in this repository without trusting third-party releases:
-
-```bash
-docker build --no-cache -t mechcoin-builder .
-docker run --rm -v $(pwd)/dist:/out mechcoin-builder
-sha256sum dist/mechcoind
-```
-
----
 
 ## 📄 Documentation
 
