@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "network": "mechcoin-mainnet",
+  "timestamp": 1765238400,
+  "comment": "Mechcoin Genesis Block — 2026-01-01 UTC (placeholder epoch for reference implementation)",
+  "prev_block_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+  "merkle_root": "4a5e1e4baab89f3a32518a88c31bc87f618f76673e2cc77ab2127b7afdeda33b",
+  "nonce": 2083236893,
+  "bits": "1d00ffff",
+  "height": 0,
+  "reward": 5000000000,
+  "supply_cap": 2100000000000000,
+  "block_interval_seconds": 300,
+  "message": "Mechcoin — Hybrid PQC + Deterministic INT8 PoUW — webxos 2026",
+  "signature_scheme": "MECH-HYBRID-V1",
+  "hash_algorithm": "BLAKE3-256",
+  "address_hrp": "mech",
+  "genesis_address": "mech1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq",
+  "note": "This genesis is a deterministic reference artifact. Production networks must generate and sign a fresh genesis with dual RSA-4096-PSS + ML-DSA-65 signatures."
+}
